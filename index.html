@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рівномірний рух по колу | Фізика для медичного коледжу</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --gradient: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: rotateGrid 60s linear infinite;
+        }
+
+        @keyframes rotateGrid {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .teacher {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        .college-badge {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 .icon {
+            font-size: 1.8rem;
+        }
+
+        .section h3 {
+            color: var(--primary-light);
+            margin: 20px 0 10px;
+            font-size: 1.15rem;
+        }
+
+        /* Theory blocks */
+        .formula-box {
+            background: linear-gradient(135deg, #eaf2f8, #d6eaf8);
+            border-left: 4px solid var(--primary-light);
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .formula-box .formula {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+
+        .formula-box .description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .definition {
+            background: #fef9e7;
+            border-left: 4px solid var(--warning);
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .definition strong {
+            color: var(--warning);
+        }
+
+        .medical-note {
+            background: #eafaf1;
+            border-left: 4px solid var(--success);
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .medical-note::before {
+            content: '🏥 ';
+        }
+
+        .medical-note strong {
+            color: var(--success);
+        }
+
+        /* Canvas Animation */
+        .canvas-container {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        canvas {
+            border: 2px solid #d5dbdb;
+            border-radius: 12px;
+            background: #1a1a2e;
+            max-width: 100%;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .control-group input[type="range"] {
+            width: 150px;
+            accent-color: var(--primary-light);
+        }
+
+        .control-group .value {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(26,82,118,0.4);
+        }
+
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Calculator */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .calc-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .calc-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .calc-card input, .calc-card select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 5px 0 12px;
+            transition: border-color 0.3s;
+        }
+
+        .calc-card input:focus, .calc-card select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .calc-result {
+            background: var(--primary);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .quiz-question.correct {
+            border-color: var(--success);
+            background: #eafaf1;
+        }
+
+        .quiz-question.incorrect {
+            border-color: var(--accent);
+            background: #fdedec;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-option {
+            padding: 12px 18px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: #eaf2f8;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #d6eaf8;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: var(--success);
+            background: #d5f5e3;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: var(--accent);
+            background: #fadbd8;
+        }
+
+        .quiz-score {
+            text-align: center;
+            padding: 25px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .quiz-score h3 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Vector diagram */
+        .vector-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .vector-card {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .vector-card.velocity {
+            background: #d6eaf8;
+            border: 2px solid #2980b9;
+            color: #1a5276;
+        }
+
+        .vector-card.acceleration {
+            background: #fadbd8;
+            border: 2px solid #e74c3c;
+            color: #922b21;
+        }
+
+        .vector-card.radius {
+            background: #d5f5e3;
+            border: 2px solid #27ae60;
+            color: #1e8449;
+        }
+
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #eaf2f8;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #e9ecef;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 0 12px 12px 12px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav {
+                gap: 5px;
+            }
+
+            .nav a {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+
+            .formula-box .formula {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary-light);
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .key-concept {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #eaf2f8;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="college-badge">📋 Медичний коледж • 1 курс</div>
+        <h1>🔄 Рівномірний рух матеріальної точки по колу</h1>
+        <p class="subtitle">Доцентрове прискорення • Кутова та лінійна швидкість • Взаємозв'язок між ними</p>
+        <div class="teacher">👨‍🏫 Підготував: викладач фізики і астрономії <strong>Анікушин Роман Сергійович</strong></div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#theory">📖 Теорія</a>
+        <a href="#animation">🎬 Анімація</a>
+        <a href="#formulas">📐 Формули</a>
+        <a href="#calculator">🧮 Калькулятор</a>
+        <a href="#medical">🏥 У медицині</a>
+        <a href="#quiz">✅ Тест</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Progress -->
+        <div class="section" style="padding: 20px 35px;">
+            <p style="font-weight:600; margin-bottom:8px;">📊 Прогрес вивчення теми:</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-light);" id="progressText">Прочитайте теорію, перегляньте анімацію та пройдіть тест</p>
+        </div>
+
+        <!-- Theory Section -->
+        <section class="section" id="theory">
+            <h2><span class="icon">📖</span> Теоретичний матеріал</h2>
+
+            <div class="definition">
+                <strong>Рівномірний рух по колу</strong> — це рух матеріальної точки по коловій траєкторії зі сталою за модулем швидкістю. При цьому напрямок вектора швидкості неперервно змінюється.
+            </div>
+
+            <h3>🔑 Ключові поняття:</h3>
+            <div style="margin: 15px 0;">
+                <span class="key-concept">📍 Матеріальна точка</span>
+                <span class="key-concept">⭕ Коло</span>
+                <span class="key-concept">➡️ Лінійна швидкість</span>
+                <span class="key-concept">🔄 Кутова швидкість</span>
+                <span class="key-concept">🎯 Доцентрове прискорення</span>
+                <span class="key-concept">⏱️ Період</span>
+                <span class="key-concept">🔁 Частота</span>
+            </div>
+
+            <h3>1. Лінійна швидкість (v)</h3>
+            <p>При рівномірному русі по колу <span class="highlight">модуль швидкості залишається сталим</span>, але її напрямок постійно змінюється. Вектор лінійної швидкості завжди напрямлений <strong>по дотичній</strong> до кола в даній точці.</p>
+
+            <div class="formula-box">
+                <div class="formula">v = 2πR / T = 2πRν</div>
+                <div class="description">де R — радіус кола, T — період обертання, ν — частота обертання</div>
+            </div>
+
+            <h3>2. Кутова швидкість (ω)</h3>
+            <p>Кутова швидкість характеризує швидкість зміни кута повороту радіуса-вектора точки:</p>
+
+            <div class="formula-box">
+                <div class="formula">ω = Δφ / Δt = 2π / T = 2πν</div>
+                <div class="description">Одиниця вимірювання: рад/с (радіан за секунду)</div>
+            </div>
+
+            <h3>3. Взаємозв'язок лінійної та кутової швидкості</h3>
+            <div class="formula-box">
+                <div class="formula">v = ω · R</div>
+                <div class="description">Лінійна швидкість дорівнює добутку кутової швидкості на радіус обертання</div>
+            </div>
+
+            <div class="medical-note">
+                <strong>Важливо для медиків:</strong> У центрифузі для розділення крові всі пробірки мають однакову кутову швидкість ω, але лінійна швидкість v залежить від відстані пробірки від осі обертання. Чим далі від осі — тим більша лінійна швидкість і більше доцентрове прискорення.
+            </div>
+
+            <h3>4. Доцентрове (центростремітельне) прискорення</h3>
+            <p>Оскільки напрямок швидкості змінюється, тіло має прискорення, яке напрямлене <strong>до центра кола</strong> — доцентрове прискорення:</p>
+
+            <div class="formula-box">
+                <div class="formula">a<sub>д</sub> = v² / R = ω²R = 4π²R / T²</div>
+                <div class="description">Доцентрове прискорення завжди перпендикулярне до вектора швидкості</div>
+            </div>
+
+            <div class="vector-info">
+                <div class="vector-card velocity">
+                    <div style="font-size:1.5rem;">➡️</div>
+                    <div>Швидкість v</div>
+                    <small>По дотичній до кола</small>
+                </div>
+                <div class="vector-card acceleration">
+                    <div style="font-size:1.5rem;">🎯</div>
+                    <div>Прискорення a<sub>д</sub></div>
+                    <small>До центра кола</small>
+                </div>
+                <div class="vector-card radius">
+                    <div style="font-size:1.5rem;">📏</div>
+                    <div>Радіус R</div>
+                    <small>Від центра до точки</small>
+                </div>
+            </div>
+
+            <h3>5. Період і частота обертання</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Величина</th>
+                    <th>Позначення</th>
+                    <th>Формула</th>
+                    <th>Одиниці</th>
+                </tr>
+                <tr>
+                    <td>Період</td>
+                    <td>T</td>
+                    <td>T = 2πR/v = 2π/ω</td>
+                    <td>с (секунда)</td>
+                </tr>
+                <tr>
+                    <td>Частота</td>
+                    <td>ν (ню)</td>
+                    <td>ν = 1/T = ω/2π</td>
+                    <td>Гц (Герц) = 1/с</td>
+                </tr>
+                <tr>
+                    <td>Кутова швидкість</td>
+                    <td>ω (омега)</td>
+                    <td>ω = 2πν = 2π/T</td>
+                    <td>рад/с</td>
+                </tr>
+                <tr>
+                    <td>Лінійна швидкість</td>
+                    <td>v</td>
+                    <td>v = ωR = 2πRν</td>
+                    <td>м/с</td>
+                </tr>
+                <tr>
+                    <td>Доцентрове прискорення</td>
+                    <td>a<sub>д</sub></td>
+                    <td>a<sub>д</sub> = v²/R = ω²R</td>
+                    <td>м/с²</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Animation Section -->
+        <section class="section" id="animation">
+            <h2><span class="icon">🎬</span> Інтерактивна анімація</h2>
+            <p>Спостерігайте за рухом точки по колу. Зверніть увагу на напрямки векторів швидкості (синій) та доцентрового прискорення (червоний).</p>
+
+            <div class="canvas-container">
+                <canvas id="circleCanvas" width="500" height="500"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Радіус (R)</label>
+                    <input type="range" id="radiusSlider" min="50" max="180" value="120">
+                    <span class="value" id="radiusValue">120 px</span>
+                </div>
+                <div class="control-group">
+                    <label>Кутова швидкість (ω)</label>
+                    <input type="range" id="omegaSlider" min="5" max="50" value="15">
+                    <span class="value" id="omegaValue">1.5 рад/с</span>
+                </div>
+                <div class="control-group">
+                    <label>Показати вектори</label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="showVectors" checked> Так
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>Слід точки</label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="showTrail" checked> Так
+                    </label>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:15px;">
+                <button class="btn btn-primary" id="playPauseBtn" onclick="toggleAnimation()">⏸️ Пауза</button>
+                <button class="btn btn-danger" onclick="resetAnimation()">🔄 Скинути</button>
+            </div>
+
+            <div id="liveData" style="margin-top:20px; padding:15px; background:#f8f9fa; border-radius:10px; font-family:monospace; font-size:0.9rem; text-align:center;">
+                Натисніть "Старт" для початку анімації
+            </div>
+        </section>
+
+        <!-- Formulas Section -->
+        <section class="section" id="formulas">
+            <h2><span class="icon">📐</span> Основні формули</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab1')">Швидкість</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab2')">Прискорення</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab3')">Період/Частота</button>
+            </div>
+
+            <div class="tab-content active" id="tab1">
+                <h4>Лінійна швидкість:</h4>
+                <div class="formula-box">
+                    <div class="formula">v = Δs / Δt = 2πR / T</div>
+                </div>
+                <h4>Кутова швидкість:</h4>
+                <div class="formula-box">
+                    <div class="formula">ω = Δφ / Δt = 2π / T</div>
+                </div>
+                <h4>Зв'язок між ними:</h4>
+                <div class="formula-box">
+                    <div class="formula">v = ω · R</div>
+                    <div class="description">Чим більший радіус при тій самій ω, тим більша лінійна швидкість</div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab2">
+                <h4>Доцентрове прискорення:</h4>
+                <div class="formula-box">
+                    <div class="formula">a<sub>д</sub> = v² / R</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula">a<sub>д</sub> = ω² · R</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula">a<sub>д</sub> = 4π²R / T²</div>
+                </div>
+                <p style="margin-top:15px; color:var(--text-light);">
+                    💡 Доцентрове прискорення не змінює модуль швидкості, а лише її напрямок. Воно завжди перпендикулярне до вектора швидкості.
+                </p>
+            </div>
+
+            <div class="tab-content" id="tab3">
+                <h4>Період обертання:</h4>
+                <div class="formula-box">
+                    <div class="formula">T = 2π / ω = 2πR / v</div>
+                    <div class="description">Час одного повного оберту</div>
+                </div>
+                <h4>Частота обертання:</h4>
+                <div class="formula-box">
+                    <div class="formula">ν = 1 / T = ω / 2π</div>
+                    <div class="description">Кількість обертів за одиницю часу</div>
+                </div>
+                <h4>Зв'язок:</h4>
+                <div class="formula-box">
+                    <div class="formula">T · ν = 1</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="section" id="calculator">
+            <h2><span class="icon">🧮</span> Інтерактивний калькулятор</h2>
+            <p>Введіть відомі величини та отримайте результат:</p>
+
+            <div class="calc-grid">
+                <div class="calc-card">
+                    <h4>🔄 Кутова швидкість → Лінійна швидкість</h4>
+                    <label>Кутова швидкість ω (рад/с):</label>
+                    <input type="number" id="calcOmega" placeholder="Наприклад: 3.14" step="0.01">
+                    <label>Радіус R (м):</label>
+                    <input type="number" id="calcRadius1" placeholder="Наприклад: 0.5" step="0.01">
+                    <button class="btn btn-primary" onclick="calcLinearVelocity()" style="width:100%;">Обчислити v</button>
+                    <div class="calc-result" id="resultV">—</div>
+                </div>
+
+                <div class="calc-card">
+                    <h4>🎯 Доцентрове прискорення</h4>
+                    <label>Лінійна швидкість v (м/с):</label>
+                    <input type="number" id="calcV" placeholder="Наприклад: 10" step="0.1">
+                    <label>Радіус R (м):</label>
+                    <input type="number" id="calcRadius2" placeholder="Наприклад: 2" step="0.01">
+                    <button class="btn btn-primary" onclick="calcAcceleration()" style="width:100%;">Обчислити a<sub>д</sub></button>
+                    <div class="calc-result" id="resultA">—</div>
+                </div>
+
+                <div class="calc-card">
+                    <h4>⏱️ Період обертання</h4>
+                    <label>Кутова швидкість ω (рад/с):</label>
+                    <input type="number" id="calcOmega2" placeholder="Наприклад: 6.28" step="0.01">
+                    <button class="btn btn-primary" onclick="calcPeriod()" style="width:100%;">Обчислити T</button>
+                    <div class="calc-result" id="resultT">—</div>
+                </div>
+
+                <div class="calc-card">
+                    <h4>🔁 Частота обертання</h4>
+                    <label>Період T (с):</label>
+                    <input type="number" id="calcPeriod" placeholder="Наприклад: 2" step="0.01">
+                    <button class="btn btn-primary" onclick="calcFrequency()" style="width:100%;">Обчислити ν</button>
+                    <div class="calc-result" id="resultNu">—</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Applications -->
+        <section class="section" id="medical">
+            <h2><span class="icon">🏥</span> Застосування у медицині</h2>
+
+            <h3>1. Лабораторна центрифуга</h3>
+            <div class="medical-note">
+                <strong>Принцип роботи:</strong> При обертанні пробірок із кров'ю виникає доцентрове прискорення, яке у тисячі разів перевищує g. Важчі компоненти (еритроцити) осідають на дно пробірки, а легші (плазма) залишаються зверху.
+            </div>
+            <div class="formula-box">
+                <div class="formula">a<sub>д</sub> = ω²R = (2πν)²R</div>
+                <div class="description">При ν = 3000 об/хв = 50 Гц та R = 0.1 м: a<sub>д</sub> ≈ 9870 м/с² ≈ 1006g</div>
+            </div>
+
+            <h3>2. Роторні насоси (штучне серце)</h3>
+            <div class="medical-note">
+                <strong>Застосування:</strong> У сучасних апаратах штучного кровообігу використовуються відцентрові насоси. Розуміння доцентрового прискорення допомагає розрахувати оптимальну швидкість обертання для забезпечення необхідного потоку крові без пошкодження клітин.
+            </div>
+
+            <h3>3. Вестибулярний апарат</h3>
+            <div class="medical-note">
+                <strong>Фізіологія:</strong> Півколові канали внутрішнього вуха містять рідину (ендолімфу). При обертанні голови рідина за інерцією зміщується, подразнюючи рецептори. Це дозволяє відчувати кутове прискорення. Порушення цього механізму спричиняє запаморочення.
+            </div>
+
+            <h3>4. Ультрацентрифугування</h3>
+            <div class="medical-note">
+                <strong>Дослідження:</strong> Для розділення вірусів, білків та ДНК використовують ультрацентрифуги з ω до 100 000 об/хв. Доцентрове прискорення досягає мільйонів g, що дозволяє розділяти молекули за масою.
+            </div>
+
+            <h3>📊 Порівняльна таблиця:</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Пристрій/Явище</th>
+                    <th>ω (об/хв)</th>
+                    <th>R (м)</th>
+                    <th>a<sub>д</sub> (×g)</th>
+                </tr>
+                <tr>
+                    <td>Карусель у парку</td>
+                    <td>10</td>
+                    <td>3</td>
+                    <td>≈ 0.3</td>
+                </tr>
+                <tr>
+                    <td>Пральна машина (віджим)</td>
+                    <td>1200</td>
+                    <td>0.25</td>
+                    <td>≈ 400</td>
+                </tr>
+                <tr>
+                    <td>Лабораторна центрифуга</td>
+                    <td>3000</td>
+                    <td>0.1</td>
+                    <td>≈ 1000</td>
+                </tr>
+                <tr>
+                    <td>Ультрацентрифуга</td>
+                    <td>100 000</td>
+                    <td>0.05</td>
+                    <td>≈ 550 000</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="section" id="quiz">
+            <h2><span class="icon">✅</span> Тест для самоперевірки</h2>
+            <p>Оберіть правильну відповідь. Після відповіді на всі питання натисніть "Перевірити".</p>
+
+            <div class="quiz-question" id="q1">
+                <p>1. Куди напрямлений вектор лінійної швидкості при русі по колу?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q1')">А) До центра кола</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q1')">Б) По дотичній до кола</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q1')">В) По радіусу від центра</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q1')">Г) Під кутом 45° до радіуса</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q2">
+                <p>2. Куди напрямлене доцентрове прискорення?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q2')">А) По дотичній до кола</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q2')">Б) Від центра кола</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q2')">В) До центра кола</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q2')">Г) Прискорення відсутнє</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q3">
+                <p>3. Яка формула виражає зв'язок між лінійною та кутовою швидкістю?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q3')">А) v = ω / R</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q3')">Б) v = ω · R</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q3')">В) v = ω² · R</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q3')">Г) v = 2π / ω</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q4">
+                <p>4. Тіло рухається по колу радіусом 2 м з кутовою швидкістю 3 рад/с. Яка лінійна швидкість?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q4')">А) 1.5 м/с</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q4')">Б) 6 м/с</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q4')">В) 9 м/с</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q4')">Г) 18 м/с</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q5">
+                <p>5. Як зміниться доцентрове прискорення, якщо швидкість збільшити у 2 рази (R = const)?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q5')">А) Збільшиться у 2 рази</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q5')">Б) Збільшиться у 4 рази</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q5')">В) Не зміниться</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q5')">Г) Зменшиться у 2 рази</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q6">
+                <p>6. Період обертання T = 2 с. Чому дорівнює частота обертання?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q6')">А) 2 Гц</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q6')">Б) 0.5 Гц</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q6')">В) 4 Гц</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q6')">Г) 6.28 Гц</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q7">
+                <p>7. У центрифузі пробірка на відстані 10 см від осі обертається з ω = 100 рад/с. Яке доцентрове прискорення?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q7')">А) 10 м/с²</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q7')">Б) 100 м/с²</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q7')">В) 1000 м/с²</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q7')">Г) 10 000 м/с²</div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="q8">
+                <p>8. Чи змінюється модуль швидкості при рівномірному русі по колу?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, 'q8')">А) Так, постійно зростає</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q8')">Б) Так, постійно зменшується</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q8')">В) Ні, залишається сталим</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'q8')">Г) Змінюється періодично</div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:25px;">
+                <button class="btn btn-success" onclick="checkQuiz()" style="font-size:1.1rem; padding:14px 40px;">✅ Перевірити відповіді</button>
+                <button class="btn btn-danger" onclick="resetQuiz()" style="font-size:1.1rem; padding:14px 40px; margin-left:10px;">🔄 Пройти ще раз</button>
+            </div>
+
+            <div class="quiz-score" id="quizScore">
+                <h3 id="scoreTitle"></h3>
+                <p id="scoreText"></p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="section">
+            <h2><span class="icon">📝</span> Підсумок теми</h2>
+            <div style="background:#f8f9fa; padding:20px; border-radius:12px;">
+                <p><strong>Запам'ятайте головне:</strong></p>
+                <ul style="margin:15px 0 15px 25px; line-height:2;">
+                    <li>При рівномірному русі по колу <strong>|v| = const</strong>, але напрямок v змінюється</li>
+                    <li>Вектор <strong>v</strong> напрямлений <strong>по дотичній</strong> до кола</li>
+                    <li>Вектор <strong>a<sub>д</sub></strong> напрямлений <strong>до центра</strong> кола</li>
+                    <li><strong>v = ωR</strong> — зв'язок лінійної та кутової швидкості</li>
+                    <li><strong>a<sub>д</sub> = v²/R = ω²R</strong> — доцентрове прискорення</li>
+                    <li><strong>T = 2π/ω</strong>, <strong>ν = 1/T</strong> — період і частота</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Фізика • 1 курс • Медичний коледж</strong></p>
+        <p>Тема: Рівномірний рух матеріальної точки по колу</p>
+        <p>Підготував: викладач фізики і астрономії <strong>Анікушин Роман Сергійович</strong></p>
+        <p style="margin-top:15px; opacity:0.6;">© 2026 | Інтерактивний навчальний матеріал</p>
+    </footer>
+
+    <script>
+        // ==================== ANIMATION ====================
+        const canvas = document.getElementById('circleCanvas');
+        const ctx = canvas.getContext('2d');
+        let animationId;
+        let angle = 0;
+        let isPlaying = true;
+        let trail = [];
+
+        const radiusSlider = document.getElementById('radiusSlider');
+        const omegaSlider = document.getElementById('omegaSlider');
+        const showVectors = document.getElementById('showVectors');
+        const showTrail = document.getElementById('showTrail');
+
+        function getParams() {
+            return {
+                R: parseInt(radiusSlider.value),
+                omega: parseInt(omegaSlider.value) / 10,
+                cx: canvas.width / 2,
+                cy: canvas.height / 2
+            };
+        }
+
+        function drawArrow(fromX, fromY, toX, toY, color, label) {
+            const headLen = 12;
+            const dx = toX - fromX;
+            const dy = toY - fromY;
+            const angle = Math.atan2(dy, dx);
+
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            if (label) {
+                ctx.font = 'bold 14px Segoe UI';
+                ctx.fillStyle = color;
+                ctx.fillText(label, toX + 5, toY - 5);
+            }
+        }
+
+        function animate() {
+            const { R, omega, cx, cy } = getParams();
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Background grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 40) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+
+            // Draw circle path
+            ctx.beginPath();
+            ctx.arc(cx, cy, R, 0, 2 * Math.PI);
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Center point
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            // Trail
+            if (showTrail.checked && trail.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(trail[0].x, trail[0].y);
+                for (let i = 1; i < trail.length; i++) {
+                    ctx.lineTo(trail[i].x, trail[i].y);
+                }
+                ctx.strokeStyle = 'rgba(52, 152, 219, 0.4)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            // Point position
+            const x = cx + R * Math.cos(angle);
+            const y = cy + R * Math.sin(angle);
+
+            // Radius line
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.strokeStyle = 'rgba(46, 204, 113, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Vectors
+            if (showVectors.checked) {
+                // Velocity vector (tangent - blue)
+                const vScale = 60;
+                const vx = -Math.sin(angle) * vScale;
+                const vy = Math.cos(angle) * vScale;
+                drawArrow(x, y, x + vx, y + vy, '#3498db', 'v⃗');
+
+                // Acceleration vector (toward center - red)
+                const aScale = 45;
+                const ax = -Math.cos(angle) * aScale;
+                const ay = -Math.sin(angle) * aScale;
+                drawArrow(x, y, x + ax, y + ay, '#e74c3c', 'a⃗д');
+            }
+
+            // Moving point
+            ctx.beginPath();
+            ctx.arc(x, y, 8, 0, 2 * Math.PI);
+            ctx.fillStyle = '#f39c12';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Glow effect
+            ctx.beginPath();
+            ctx.arc(x, y, 14, 0, 2 * Math.PI);
+            ctx.strokeStyle = 'rgba(243, 156, 18, 0.3)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Trail update
+            if (showTrail.checked) {
+                trail.push({ x, y });
+                if (trail.length > 150) trail.shift();
+            }
+
+            // Update angle
+            if (isPlaying) {
+                angle += omega * 0.016;
+                if (angle > 2 * Math.PI) angle -= 2 * Math.PI;
+            }
+
+            // Live data
+            const v = omega * (R / 100); // convert px to "m" (100px = 1m)
+            const a = omega * omega * (R / 100);
+            const T = (2 * Math.PI / omega).toFixed(2);
+            const nu = (omega / (2 * Math.PI)).toFixed(3);
+
+            document.getElementById('liveData').innerHTML =
+                `📊 <strong>ω</strong> = ${omega.toFixed(1)} рад/с | ` +
+                `<strong>v</strong> = ${v.toFixed(2)} м/с | ` +
+                `<strong>a<sub>д</sub></strong> = ${a.toFixed(2)} м/с² | ` +
+                `<strong>T</strong> = ${T} с | ` +
+                `<strong>ν</strong> = ${nu} Гц | ` +
+                `<strong>φ</strong> = ${(angle * 180 / Math.PI).toFixed(0)}°`;
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function toggleAnimation() {
+            isPlaying = !isPlaying;
+            document.getElementById('playPauseBtn').innerHTML = isPlaying ? '⏸️ Пауза' : '▶️ Старт';
+        }
+
+        function resetAnimation() {
+            angle = 0;
+            trail = [];
+            isPlaying = true;
+            document.getElementById('playPauseBtn').innerHTML = '⏸️ Пауза';
+        }
+
+        radiusSlider.addEventListener('input', () => {
+            document.getElementById('radiusValue').textContent = radiusSlider.value + ' px';
+            trail = [];
+        });
+
+        omegaSlider.addEventListener('input', () => {
+            document.getElementById('omegaValue').textContent = (omegaSlider.value / 10).toFixed(1) + ' рад/с';
+        });
+
+        // Start animation
+        animate();
+
+        // ==================== TABS ====================
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ==================== CALCULATOR ====================
+        function calcLinearVelocity() {
+            const omega = parseFloat(document.getElementById('calcOmega').value);
+            const R = parseFloat(document.getElementById('calcRadius1').value);
+            if (isNaN(omega) || isNaN(R) || R <= 0) {
+                document.getElementById('resultV').textContent = '⚠️ Введіть коректні значення';
+                return;
+            }
+            const v = omega * R;
+            document.getElementById('resultV').textContent = `v = ω·R = ${omega} × ${R} = ${v.toFixed(3)} м/с`;
+        }
+
+        function calcAcceleration() {
+            const v = parseFloat(document.getElementById('calcV').value);
+            const R = parseFloat(document.getElementById('calcRadius2').value);
+            if (isNaN(v) || isNaN(R) || R <= 0) {
+                document.getElementById('resultA').textContent = '⚠️ Введіть коректні значення';
+                return;
+            }
+            const a = (v * v) / R;
+            document.getElementById('resultA').textContent = `aд = v²/R = ${v}² / ${R} = ${a.toFixed(3)} м/с²`;
+        }
+
+        function calcPeriod() {
+            const omega = parseFloat(document.getElementById('calcOmega2').value);
+            if (isNaN(omega) || omega <= 0) {
+                document.getElementById('resultT').textContent = '⚠️ Введіть коректне значення';
+                return;
+            }
+            const T = (2 * Math.PI) / omega;
+            document.getElementById('resultT').textContent = `T = 2π/ω = 6.283 / ${omega} = ${T.toFixed(4)} с`;
+        }
+
+        function calcFrequency() {
+            const T = parseFloat(document.getElementById('calcPeriod').value);
+            if (isNaN(T) || T <= 0) {
+                document.getElementById('resultNu').textContent = '⚠️ Введіть коректне значення';
+                return;
+            }
+            const nu = 1 / T;
+            document.getElementById('resultNu').textContent = `ν = 1/T = 1 / ${T} = ${nu.toFixed(4)} Гц`;
+        }
+
+        // ==================== QUIZ ====================
+        const correctAnswers = {
+            q1: 1, // Б
+            q2: 2, // В
+            q3: 1, // Б
+            q4: 1, // Б (v = 3*2 = 6)
+            q5: 1, // Б (a ~ v², отже у 4 рази)
+            q6: 1, // Б (ν = 1/2 = 0.5)
+            q7: 2, // В (a = 100²*0.1 = 1000)
+            q8: 2  // В
+        };
+
+        let userAnswers = {};
+
+        function selectOption(element, questionId) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const index = Array.from(options).indexOf(element);
+            userAnswers[questionId] = index;
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const total = Object.keys(correctAnswers).length;
+
+            for (let q in correctAnswers) {
+                const questionEl = document.getElementById(q);
+                const options = questionEl.querySelectorAll('.quiz-option');
+
+                // Reset
+                questionEl.classList.remove('correct', 'incorrect');
+                options.forEach(opt => opt.classList.remove('correct-answer', 'wrong-answer'));
+
+                // Mark correct answer
+                options[correctAnswers[q]].classList.add('correct-answer');
+
+                if (userAnswers[q] !== undefined) {
+                    if (userAnswers[q] === correctAnswers[q]) {
+                        score++;
+                        questionEl.classList.add('correct');
+                    } else {
+                        options[userAnswers[q]].classList.add('wrong-answer');
+                        questionEl.classList.add('incorrect');
+                    }
+                } else {
+                    questionEl.classList.add('incorrect');
+                }
+            }
+
+            const scoreEl = document.getElementById('quizScore');
+            scoreEl.style.display = 'block';
+
+            const percent = Math.round((score / total) * 100);
+            let title, text;
+
+            if (percent >= 90) {
+                title = '🏆 Відмінно!';
+                text = `Ви відповіли правильно на ${score} з ${total} питань (${percent}%). Чудове розуміння теми!`;
+            } else if (percent >= 70) {
+                title = '👍 Добре!';
+                text = `Ви відповіли правильно на ${score} з ${total} питань (${percent}%). Ще трохи практики!`;
+            } else if (percent >= 50) {
+                title = '📚 Задовільно';
+                text = `Ви відповіли правильно на ${score} з ${total} питань (${percent}%). Повторіть теоретичний матеріал.`;
+            } else {
+                title = '📖 Потрібно повторити';
+                text = `Ви відповіли правильно на ${score} з ${total} питань (${percent}%). Перегляньте теорію та спробуйте ще раз.`;
+            }
+
+            document.getElementById('scoreTitle').textContent = title;
+            document.getElementById('scoreText').textContent = text;
+
+            scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            updateProgress();
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.querySelectorAll('.quiz-question').forEach(q => {
+                q.classList.remove('correct', 'incorrect');
+                q.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                });
+            });
+            document.getElementById('quizScore').style.display = 'none';
+        }
+
+        // ==================== PROGRESS ====================
+        let sectionsVisited = new Set();
+
+        function updateProgress() {
+            // Check quiz completion
+            const quizDone = Object.keys(userAnswers).length >= 8;
+            let progress = 0;
+
+            if (sectionsVisited.has('theory')) progress += 25;
+            if (sectionsVisited.has('animation')) progress += 25;
+            if (sectionsVisited.has('calculator')) progress += 20;
+            if (quizDone) progress += 30;
+
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            if (progress === 100) {
+                document.getElementById('progressText').textContent = '🎉 Вітаємо! Ви опрацювали весь матеріал теми!';
+            } else {
+                document.getElementById('progressText').textContent = `Опрацьовано ${progress}% матеріалу. Продовжуйте!`;
+            }
+        }
+
+        // Track section visits
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    sectionsVisited.add(entry.target.id);
+                    updateProgress();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.section[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for nav
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
